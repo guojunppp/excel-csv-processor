@@ -1,0 +1,13 @@
+{
+  "schema_version": "v1",
+  "display_name": "Excel/CSV 文件处理器",
+  "namespace": "excel_csv_processor",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "openapi.yaml"
+  },
+  "contact_email": "your-email@example.com"
+}

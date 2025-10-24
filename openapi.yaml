@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: Excel/CSV 文件处理器
+  description: 处理 Excel 和 CSV 文件，转换为 JSON 格式
+  version: 1.0.0
+servers:
+  - url: https://your-api-domain.com
+paths:
+  /process-file:
+    post:
+      operationId: processFile
+      summary: 处理上传的文件
+      description: 支持 Excel 和 CSV 文件，转换为 JSON 格式
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: 上传的 Excel 或 CSV 文件
+                file_type:
+                  type: string
+                  enum: [excel, csv]
+                  description: 文件类型
+                sheet_name:
+                  type: string
+                  description: Excel 工作表名称（可选）
+      responses:
+        '200':
+          description: 文件处理成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  message:
+                    type: string
+                  metadata:
+                    type: object
+                    properties:
+                      total_rows:
+                        type: integer
+                      columns:
+                        type: array
+                        items:
+                          type: string
+        '400':
+          description: 请求参数错误
+        '500':
+          description: 服务器内部错误
